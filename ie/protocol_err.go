@@ -148,8 +148,7 @@ func (e *AbstractSyntaxErr) GetCause() (*Cause, error) {
 		} else {
 			return nil, errors.Errorf("Ignore Criticality doesn't report error and shall not request for Cause IE")
 		}
-	case *AbstractSyntaxErrIEWrongOrderOrTooManyOccur:
-	case *AbstractSyntaxErrIEErrPresent:
+	case *AbstractSyntaxErrIEWrongOrderOrTooManyOccur, *AbstractSyntaxErrIEErrPresent:
 		// TS 38.413 10.3.6
 		// The receiving node shall reject the procedure and report the cause value
 		// "Abstract Syntax Error (Falsely Constructed Message)"
@@ -269,8 +268,7 @@ func (e *AbstractSyntaxErr) GetCritDiag(forErrInd bool) (*CriticalityDiagnostics
 			}
 		}
 		return critDiag, nil
-	case *AbstractSyntaxErrIEWrongOrderOrTooManyOccur:
-	case *AbstractSyntaxErrIEErrPresent:
+	case *AbstractSyntaxErrIEWrongOrderOrTooManyOccur, *AbstractSyntaxErrIEErrPresent:
 		// TS 38.413 10.3.6
 		// The receiving node shall reject the procedure and report the cause value
 		// "Abstract Syntax Error (Falsely Constructed Message)"
